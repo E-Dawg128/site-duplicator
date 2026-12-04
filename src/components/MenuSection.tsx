@@ -71,14 +71,15 @@ const MenuSection = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1fr] gap-8 max-w-7xl mx-auto">
             {/* Christmas Specials */}
+            <div className="flex flex-col gap-3">
             <Card 
-              className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col"
+              className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col md:grow"
               onClick={() => openModal(0)}
             >
               <CardContent className="p-0 md:flex-grow md:flex md:flex-col md:justify-center md:items-center">
                 <div className="p-4 pb-2">
                   <h3 className="text-lg font-bold text-center text-foreground whitespace-pre-line">
-                    {"CHRISTMAS SPECIALS\nPRE-ORDER UNTIL DEC 20th"}
+                    {"CHRISTMAS SPECIALS\nPRE-ORDER UNTIL DEC 20th*"}
                   </h3>
                 </div>
                 <div className="relative">
@@ -95,6 +96,10 @@ const MenuSection = () => {
                 </div>
               </CardContent>
             </Card>
+            <p className="text-sm text-center text-muted-foreground">
+              * orders placed after Dec 20th subject to additional express charges and are subject to availability
+            </p>
+            </div>
 
             {/* Weekly Special Menu */}
             <Card className="hover:shadow-xl transition-all duration-300 overflow-hidden">
