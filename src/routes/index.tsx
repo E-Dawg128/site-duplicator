@@ -18,6 +18,10 @@ export const Route = createFileRoute("/")({
         content:
           "Gourmet meal prep, private chef, and catering services. Fresh, never frozen, customized to your palate.",
       },
+      { property: "og:title", content: "Rave Bae Eats — Delicious & Nutritious" },
+      { property: "og:description", content: "Gourmet meal prep, private chef, and catering services. Fresh, never frozen, customized to your palate." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });

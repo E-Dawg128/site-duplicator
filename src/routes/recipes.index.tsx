@@ -21,7 +21,14 @@ const categories = [
 
 export const Route = createFileRoute("/recipes/")({
   component: Recipes,
-  head: () => ({ meta: [{ title: "Recipes — Rave Bae Eats" }] }),
+  head: () => ({ meta: [
+    { title: "Recipes — Rave Bae Eats" },
+    { name: "description", content: "Explore Rave Bae Eats chicken and seafood recipes, ingredients and cooking instructions." },
+    { property: "og:title", content: "Recipes — Rave Bae Eats" },
+    { property: "og:description", content: "Explore Rave Bae Eats chicken and seafood recipes, ingredients and cooking instructions." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
 });
 
 function Recipes() {

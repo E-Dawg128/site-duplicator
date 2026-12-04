@@ -5,6 +5,23 @@ import { recipes } from "@/lib/recipes";
 
 export const Route = createFileRoute("/recipes/$category/$recipeId")({
   component: RecipeDetail,
+  head: ({ params }) => {
+    const recipe = recipes[params.category]?.[parseInt(params.recipeId)];
+    const title = `${recipe?.name ?? "Recipe Not Found"} — Rave Bae Eats`;
+    const description = recipe ? `Make ${recipe.name} with Rave Bae Eats. Ingredients and step-by-step cooking instructions.` : "This Rave Bae Eats recipe could not be found.";
+    return { meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(recipe?.image.startsWith("https://") ? [
+        { property: "og:image", content: recipe.image },
+        { name: "twitter:image", content: recipe.image },
+      ] : []),
+    ] };
+  },
 });
 
 function RecipeDetail() {

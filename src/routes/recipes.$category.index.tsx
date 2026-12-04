@@ -5,6 +5,19 @@ import { recipes } from "@/lib/recipes";
 
 export const Route = createFileRoute("/recipes/$category/")({
   component: RecipeCategory,
+  head: ({ params }) => {
+    const categoryName = params.category.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+    const title = `${categoryName} Recipes — Rave Bae Eats`;
+    const description = `Browse ${categoryName.toLowerCase()} recipes from Rave Bae Eats with ingredients and cooking times.`;
+    return { meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] };
+  },
 });
 
 function RecipeCategory() {

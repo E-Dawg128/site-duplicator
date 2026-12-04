@@ -6,19 +6,18 @@ import { Button } from "@/components/ui/button";
 import mealPrepPackagesAsset from "@/assets/Fall-meal-prep-pkgs.JPEG.asset.json";
 import weeklyMenuAsset from "@/assets/Menu_12-6-12-26.PNG.asset.json";
 import christmasMenuAsset from "@/assets/Christmas_26_menu.PNG.asset.json";
+import winterTrialsAsset from "@/assets/Winter_trials_26.PNG.asset.json";
 
 
 const MenuSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeMenuIndex, setActiveMenuIndex] = useState(0);
 
-  const menuImages = [
-    {
+  const mealPrepImage = {
       src: mealPrepPackagesAsset.url,
       alt: "Rave Bae Fall Meal Prep Packages - Weekly and Monthly Menu Plans",
       title: "Meal Prep Packages"
-    }
-  ];
+    };
 
   const weeklyMenuImage = {
     src: weeklyMenuAsset.url,
@@ -32,7 +31,14 @@ const MenuSection = () => {
     title: "Christmas Specials"
   };
 
-  const allMenuImages = [fallSpecialsImage, weeklyMenuImage, menuImages[0]];
+  const winterTrialsImage = {
+    src: winterTrialsAsset.url,
+    alt: "Rave Bae Winter Trial Specials - 5 Meal, 8 Meal and 1 Month Trials",
+    title: "WINTER TRIAL SPECIALS"
+  };
+
+  const allMenuImages = [fallSpecialsImage, winterTrialsImage, weeklyMenuImage, mealPrepImage];
+  const activeMenu = allMenuImages[activeMenuIndex];
 
 
 
@@ -69,7 +75,7 @@ const MenuSection = () => {
             Explore our delicious meal prep and catering options. Click on any menu to view it in full screen.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1fr] gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
             {/* Christmas Specials */}
             <div className="flex flex-col gap-3">
             <Card 
@@ -88,8 +94,8 @@ const MenuSection = () => {
                     alt={fallSpecialsImage.alt}
                     className="w-full h-auto group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300 flex items-center justify-center pointer-events-none">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full">
                       <span className="text-sm font-medium text-foreground">Click to view full size</span>
                     </div>
                   </div>
@@ -100,6 +106,29 @@ const MenuSection = () => {
               * orders placed after Dec 20th subject to additional express charges and are subject to availability
             </p>
             </div>
+
+            {/* Winter Trial Specials */}
+            <Card className="overflow-hidden">
+              <CardContent className="p-0">
+                <div className="p-4 pb-2">
+                  <h3 className="text-lg font-bold text-center text-foreground">
+                    {winterTrialsImage.title}
+                  </h3>
+                </div>
+                <Button
+                  variant="ghost"
+                  className="group relative block h-auto w-full overflow-hidden rounded-none p-0"
+                  onClick={() => openModal(1)}
+                  aria-label="View Winter Trial Specials full size"
+                >
+                  <img
+                    src={winterTrialsImage.src}
+                    alt={winterTrialsImage.alt}
+                    className="w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-105"
+                  />
+                </Button>
+              </CardContent>
+            </Card>
 
             {/* Weekly Special Menu */}
             <Card className="hover:shadow-xl transition-all duration-300 overflow-hidden">
@@ -115,15 +144,15 @@ const MenuSection = () => {
                 <div className="px-6 pb-6">
                   <div
                     className="relative cursor-pointer group overflow-hidden rounded-lg"
-                    onClick={() => openModal(1)}
+                    onClick={() => openModal(2)}
                   >
                     <img
                       src={weeklyMenuImage.src}
                       alt={weeklyMenuImage.alt}
                       className="w-full h-auto group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                    <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300 flex items-center justify-center pointer-events-none">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full">
                         <span className="text-sm font-medium text-foreground">Click to view full size</span>
                       </div>
                     </div>
@@ -135,20 +164,20 @@ const MenuSection = () => {
             {/* Meal Prep Menu */}
             <Card 
               className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col"
-              onClick={() => openModal(2)}
+              onClick={() => openModal(3)}
             >
               <CardContent className="p-0 md:flex-grow md:flex md:flex-col md:justify-center md:items-center">
                 <div className="p-4 pb-2">
-                  <h3 className="text-lg font-semibold text-center text-foreground">{menuImages[0].title}</h3>
+                  <h3 className="text-lg font-semibold text-center text-foreground">{mealPrepImage.title}</h3>
                 </div>
                 <div className="relative">
                   <img
-                    src={menuImages[0].src}
-                    alt={menuImages[0].alt}
+                    src={mealPrepImage.src}
+                    alt={mealPrepImage.alt}
                     className="w-full h-auto group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300 flex items-center justify-center">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full">
                       <span className="text-sm font-medium text-foreground">Click to view full size</span>
                     </div>
                   </div>
@@ -163,15 +192,16 @@ const MenuSection = () => {
       </section>
 
       {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 overflow-auto">
+      {isModalOpen && activeMenu && (
+        <div role="dialog" aria-modal="true" aria-label={activeMenu.title} className="fixed inset-0 bg-foreground/90 z-50 flex items-center justify-center p-4 overflow-auto">
           <div className="relative w-full max-w-7xl h-[85vh] max-h-[85vh] flex items-center justify-center">
             {/* Close button */}
             <Button
               onClick={closeModal}
               variant="outline"
               size="icon"
-              className="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white"
+              aria-label="Close menu"
+              className="absolute top-4 right-4 z-10 bg-background/90 hover:bg-background"
             >
               <X className="h-6 w-6" />
             </Button>
@@ -181,7 +211,8 @@ const MenuSection = () => {
               onClick={prevMenu}
               variant="outline"
               size="icon"
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white"
+              aria-label="Previous menu"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-background/90 hover:bg-background"
             >
               <ChevronLeft className="h-6 w-6" />
             </Button>
@@ -190,15 +221,16 @@ const MenuSection = () => {
               onClick={nextMenu}
               variant="outline"
               size="icon"
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white"
+              aria-label="Next menu"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-background/90 hover:bg-background"
             >
               <ChevronRight className="h-6 w-6" />
             </Button>
 
             {/* Menu image */}
             <img
-              src={allMenuImages[activeMenuIndex].src}
-              alt={allMenuImages[activeMenuIndex].alt}
+              src={activeMenu.src}
+              alt={activeMenu.alt}
               className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
             />
           </div>
