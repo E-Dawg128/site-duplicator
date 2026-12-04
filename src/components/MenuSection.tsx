@@ -5,7 +5,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mealPrepPackagesAsset from "@/assets/Fall-meal-prep-pkgs.JPEG.asset.json";
 import weeklyMenuAsset from "@/assets/Menu_12-6-12-26.PNG.asset.json";
-import thanksgivingMenuAsset from "@/assets/Thanksgiving_26_menu.PNG.asset.json";
+import christmasMenuAsset from "@/assets/Christmas_26_menu.PNG.asset.json";
 
 
 const MenuSection = () => {
@@ -27,9 +27,9 @@ const MenuSection = () => {
   };
 
   const fallSpecialsImage = {
-    src: thanksgivingMenuAsset.url,
-    alt: "Rave Bae Thanksgiving Specials Menu - Pre-order until Nov 22nd",
-    title: "Thanksgiving Specials"
+    src: christmasMenuAsset.url,
+    alt: "Rave Bae Christmas Specials Menu - Pre-order until Dec 20th",
+    title: "Christmas Specials"
   };
 
   const allMenuImages = [fallSpecialsImage, weeklyMenuImage, menuImages[0]];
@@ -70,7 +70,7 @@ const MenuSection = () => {
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1fr] gap-8 max-w-7xl mx-auto">
-            {/* Thanksgiving Specials */}
+            {/* Christmas Specials */}
             <Card 
               className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col"
               onClick={() => openModal(0)}
@@ -78,7 +78,7 @@ const MenuSection = () => {
               <CardContent className="p-0 md:flex-grow md:flex md:flex-col md:justify-center md:items-center">
                 <div className="p-4 pb-2">
                   <h3 className="text-lg font-bold text-center text-foreground whitespace-pre-line">
-                    {"THANKSGIVING SPECIALS\nPRE-ORDER UNTIL NOV 22nd"}
+                    {"CHRISTMAS SPECIALS\nPRE-ORDER UNTIL DEC 20th"}
                   </h3>
                 </div>
                 <div className="relative">
