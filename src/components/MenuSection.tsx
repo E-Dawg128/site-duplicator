@@ -5,7 +5,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mealPrepPackagesAsset from "@/assets/Fall-meal-prep-pkgs.JPEG.asset.json";
 import weeklyMenuAsset from "@/assets/menu_12-20-26-26.PNG.asset.json";
-import christmasMenuAsset from "@/assets/Christmas_26_menu.PNG.asset.json";
+import christmasMenuAsset from "@/assets/Christmas_packages.PNG.asset.json";
 import winterTrialsAsset from "@/assets/Winter_trials_26.PNG.asset.json";
 
 
