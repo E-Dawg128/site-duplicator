@@ -7,6 +7,7 @@ import mealPrepSubscriptionAsset from "@/assets/meal-prep-subscriptions.PNG.asse
 import weeklyMenuAsset from "@/assets/menu_12-20-26-26.PNG.asset.json";
 import christmasMenuAsset from "@/assets/Christmas_packages.PNG.asset.json";
 import winterTrialsAsset from "@/assets/Winter_trials_26.PNG.asset.json";
+import januarySpecialsAsset from "@/assets/Jan-27_meal-prep-specials.PNG.asset.json";
 
 
 const MenuSection = () => {
@@ -37,7 +38,13 @@ const MenuSection = () => {
     title: "WINTER TRIAL SPECIALS"
   };
 
-  const allMenuImages = [fallSpecialsImage, winterTrialsImage, weeklyMenuImage, mealPrepImage];
+  const januarySpecialsImage = {
+    src: januarySpecialsAsset.url,
+    alt: "Rave Bae January 2027 Meal Prep Specials - Weekly, Biweekly, Monthly and Couples Plans",
+    title: "JANUARY 2027 MEAL PREP SPECIALS"
+  };
+
+  const allMenuImages = [fallSpecialsImage, winterTrialsImage, januarySpecialsImage, weeklyMenuImage, mealPrepImage];
   const activeMenu = allMenuImages[activeMenuIndex];
 
 
@@ -75,7 +82,8 @@ const MenuSection = () => {
             Explore our delicious meal prep and catering options. Click on any menu to view it in full screen.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          {/* Row 1: specials */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {/* Christmas Specials */}
             <div className="flex flex-col gap-3">
             <Card 
@@ -130,6 +138,32 @@ const MenuSection = () => {
               </CardContent>
             </Card>
 
+            {/* January 2027 Meal Prep Specials */}
+            <Card className="overflow-hidden">
+              <CardContent className="p-0">
+                <div className="p-4 pb-2">
+                  <h3 className="text-lg font-bold text-center text-foreground">
+                    {januarySpecialsImage.title}
+                  </h3>
+                </div>
+                <Button
+                  variant="ghost"
+                  className="group relative block h-auto w-full overflow-hidden rounded-none p-0"
+                  onClick={() => openModal(2)}
+                  aria-label="View January 2027 Meal Prep Specials full size"
+                >
+                  <img
+                    src={januarySpecialsImage.src}
+                    alt={januarySpecialsImage.alt}
+                    className="w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-105"
+                  />
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Row 2: recurring menus */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto mt-8">
             {/* Weekly Special Menu */}
             <Card className="hover:shadow-xl transition-all duration-300 overflow-hidden">
               <CardContent className="p-0">
@@ -144,7 +178,7 @@ const MenuSection = () => {
                 <div className="px-6 pb-6">
                   <div
                     className="relative cursor-pointer group overflow-hidden rounded-lg"
-                    onClick={() => openModal(2)}
+                    onClick={() => openModal(3)}
                   >
                     <img
                       src={weeklyMenuImage.src}
@@ -164,7 +198,7 @@ const MenuSection = () => {
             {/* Meal Prep Menu */}
             <Card 
               className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col"
-              onClick={() => openModal(3)}
+              onClick={() => openModal(4)}
             >
               <CardContent className="p-0 md:flex-grow md:flex md:flex-col md:justify-center md:items-center">
                 <div className="p-4 pb-2">
