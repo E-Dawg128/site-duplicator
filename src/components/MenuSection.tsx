@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mealPrepPackagesAsset from "@/assets/Fall-meal-prep-pkgs.JPEG.asset.json";
+import mealPrepSubscriptionAsset from "@/assets/meal-prep-subscriptions.PNG.asset.json";
 import weeklyMenuAsset from "@/assets/menu_12-20-26-26.PNG.asset.json";
 import christmasMenuAsset from "@/assets/Christmas_packages.PNG.asset.json";
 import winterTrialsAsset from "@/assets/Winter_trials_26.PNG.asset.json";
@@ -14,9 +14,9 @@ const MenuSection = () => {
   const [activeMenuIndex, setActiveMenuIndex] = useState(0);
 
   const mealPrepImage = {
-      src: mealPrepPackagesAsset.url,
-      alt: "Rave Bae Fall Meal Prep Packages - Weekly and Monthly Menu Plans",
-      title: "Meal Prep Packages"
+      src: mealPrepSubscriptionAsset.url,
+      alt: "Rave Bae Eats Meal Prep Subscription Program - Weekly, Biweekly, Couples, Family and Monthly Plans",
+      title: "Meal Prep Subscription Program"
     };
 
   const weeklyMenuImage = {
