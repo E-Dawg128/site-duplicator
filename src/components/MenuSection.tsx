@@ -163,9 +163,9 @@ const MenuSection = () => {
           </div>
 
           {/* Row 2: recurring menus */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto mt-8">
+          <div className="flex flex-col md:flex-row md:justify-center gap-8 max-w-7xl mx-auto mt-8">
             {/* Weekly Special Menu */}
-            <Card className="hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <Card className="hover:shadow-xl transition-all duration-300 overflow-hidden md:w-[calc((100%-4rem)/3)] md:shrink-0">
               <CardContent className="p-0">
                 <div className="p-6 pb-4">
                   <h3 className="text-2xl font-bold text-center text-foreground mb-2">
@@ -197,7 +197,7 @@ const MenuSection = () => {
 
             {/* Meal Prep Menu */}
             <Card 
-              className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col"
+              className="hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden md:flex md:flex-col md:w-[calc((100%-4rem)/3)] md:shrink-0"
               onClick={() => openModal(4)}
             >
               <CardContent className="p-0 md:flex-grow md:flex md:flex-col md:justify-center md:items-center">
