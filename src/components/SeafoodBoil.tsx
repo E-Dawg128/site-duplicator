@@ -66,8 +66,8 @@ const SeafoodBoil = () => {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
+              <CarouselPrevious className="left-2 lg:-left-12" />
+              <CarouselNext className="right-2 lg:-right-12" />
             </Carousel>
           </CardContent>
         </Card>
